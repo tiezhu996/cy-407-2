@@ -82,6 +82,7 @@ import FileUploader from '@/components/common/FileUploader.vue';
 import { useArtifactStore } from '@/stores/artifact';
 import type { ArtifactDraft } from '@/types';
 import { CraftCategory, craftCategoryLabels } from '@/types';
+import { ArtifactMessages } from '@/constants/messages';
 
 const router = useRouter();
 const message = useMessage();
@@ -131,7 +132,7 @@ function selectArtifact(id: string) {
 
 async function saveArtifact(): Promise<string | undefined> {
   if (!draft.name.trim()) {
-    message.warning('请填写展品名称');
+    message.warning(ArtifactMessages.NAME_REQUIRED);
     return undefined;
   }
 
@@ -139,7 +140,7 @@ async function saveArtifact(): Promise<string | undefined> {
     const created = await artifactStore.addArtifact({ ...draft, images: [...draft.images], imageFileIds: [...draft.imageFileIds] });
     selectedId.value = created.id;
     isCreating.value = false;
-    message.success('展品已创建');
+    message.success(ArtifactMessages.CREATED);
     return created.id;
   }
 
@@ -149,7 +150,7 @@ async function saveArtifact(): Promise<string | undefined> {
       images: [...draft.images],
       imageFileIds: [...draft.imageFileIds]
     });
-    message.success('展品已保存');
+    message.success(ArtifactMessages.SAVED);
     return selectedId.value;
   }
 
@@ -172,7 +173,7 @@ async function uploadFiles(payload: { images: File[]; model?: File }) {
       modelFileId: updated.modelFileId
     });
   }
-  message.success('文件已写入 IndexedDB');
+  message.success(ArtifactMessages.FILE_SAVED);
 }
 
 async function deleteArtifact(id: string) {
@@ -180,7 +181,7 @@ async function deleteArtifact(id: string) {
   selectedId.value = artifactStore.artifacts[0]?.id ?? '';
   isCreating.value = !selectedId.value;
   Object.assign(draft, selectedArtifact.value ?? artifactStore.createEmptyDraft());
-  message.success('展品已删除');
+  message.success(ArtifactMessages.DELETED);
 }
 </script>
 

@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { Artifact } from '@/types';
+import { ModelMessages } from '@/constants/messages';
+import { logger, LogTags } from '@/utils/logger';
 
 const loader = new GLTFLoader();
 
@@ -12,7 +14,7 @@ export async function loadArtifactObject(artifact: Artifact): Promise<THREE.Obje
       gltf.scene.userData.artifactId = artifact.id;
       return gltf.scene;
     } catch (error) {
-      console.warn(`模型加载失败，使用展板替代：${artifact.name}`, error);
+      logger.warn(LogTags.MODEL, `${ModelMessages.LOAD_FAILED}：${artifact.name}`, error);
     }
   }
 

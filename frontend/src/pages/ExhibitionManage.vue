@@ -80,6 +80,7 @@ import { useArtifactStore } from '@/stores/artifact';
 import { useExhibitionStore } from '@/stores/exhibition';
 import type { Artifact, ExhibitionDraft } from '@/types';
 import { ExhibitionStatus, exhibitionStatusLabels } from '@/types';
+import { ExhibitionMessages } from '@/constants/messages';
 
 const router = useRouter();
 const message = useMessage();
@@ -138,26 +139,26 @@ function selectExhibition(id: string) {
 
 async function saveExhibition() {
   if (!draft.title.trim()) {
-    message.warning('请填写展览标题');
+    message.warning(ExhibitionMessages.TITLE_REQUIRED);
     return;
   }
   if (isCreating.value) {
     const created = await exhibitionStore.createExhibition({ ...draft, artifactIds: [...draft.artifactIds] });
     selectedId.value = created.id;
     isCreating.value = false;
-    message.success('展览已创建');
+    message.success(ExhibitionMessages.CREATED);
     return;
   }
   if (selectedId.value) {
     await exhibitionStore.updateExhibition(selectedId.value, { ...draft, artifactIds: [...draft.artifactIds] });
-    message.success('展览已保存');
+    message.success(ExhibitionMessages.SAVED);
   }
 }
 
 async function publishSelected() {
   if (!selectedId.value) return;
   await exhibitionStore.publishExhibition(selectedId.value);
-  message.success('展览已发布');
+  message.success(ExhibitionMessages.PUBLISHED);
 }
 
 async function deleteSelected() {
@@ -166,7 +167,7 @@ async function deleteSelected() {
   selectedId.value = exhibitionStore.exhibitions[0]?.id ?? '';
   isCreating.value = !selectedId.value;
   Object.assign(draft, selected.value ?? emptyDraft());
-  message.success('展览已删除');
+  message.success(ExhibitionMessages.DELETED);
 }
 </script>
 

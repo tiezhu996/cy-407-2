@@ -50,6 +50,7 @@ import ModelViewer from '@/components/viewer/ModelViewer.vue';
 import { useAnnotationStore } from '@/stores/annotation';
 import { useArtifactStore } from '@/stores/artifact';
 import type { AnnotationDraft, AnnotationIcon } from '@/types';
+import { AnnotationMessages } from '@/constants/messages';
 
 const route = useRoute();
 const message = useMessage();
@@ -78,7 +79,7 @@ const iconOptions: { label: string; value: AnnotationIcon }[] = [
 
 async function addAnnotation() {
   if (!artifact.value || !draft.title.trim()) {
-    message.warning('请填写标注标题');
+    message.warning(AnnotationMessages.TITLE_REQUIRED);
     return;
   }
   await annotationStore.addAnnotation({
@@ -90,7 +91,7 @@ async function addAnnotation() {
   });
   draft.title = '';
   draft.content = '';
-  message.success('标注已保存到 IndexedDB');
+  message.success(AnnotationMessages.SAVED);
 }
 </script>
 

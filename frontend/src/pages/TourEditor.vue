@@ -44,6 +44,7 @@ import { useArtifactStore } from '@/stores/artifact';
 import { useExhibitionStore } from '@/stores/exhibition';
 import { useTourStore } from '@/stores/tour';
 import type { Tour, TourNode } from '@/types';
+import { TourMessages } from '@/constants/messages';
 
 const route = useRoute();
 const router = useRouter();
@@ -79,7 +80,7 @@ watch(
 async function saveTourName() {
   if (!tour.value || !tourName.value.trim()) return;
   await tourStore.updateTour(tour.value.id, { name: tourName.value });
-  message.success('导览名称已保存');
+  message.success(TourMessages.NAME_SAVED);
 }
 
 async function addNode() {
@@ -93,20 +94,20 @@ async function addNode() {
   });
   const updated = tourStore.getById(tour.value.id);
   selectedNodeId.value = updated?.nodes[updated.nodes.length - 1]?.id ?? '';
-  message.success('节点已添加');
+  message.success(TourMessages.NODE_ADDED);
 }
 
 async function updateNode(patch: Omit<TourNode, 'id'>) {
   if (!tour.value || !selectedNodeId.value) return;
   await tourStore.updateNode(tour.value.id, selectedNodeId.value, patch);
-  message.success('节点已保存');
+  message.success(TourMessages.NODE_SAVED);
 }
 
 async function removeNode(nodeId: string) {
   if (!tour.value) return;
   await tourStore.removeNode(tour.value.id, nodeId);
   selectedNodeId.value = tour.value.nodes.find((node) => node.id !== nodeId)?.id ?? '';
-  message.success('节点已删除');
+  message.success(TourMessages.NODE_DELETED);
 }
 </script>
 

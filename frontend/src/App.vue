@@ -12,6 +12,7 @@
             <RouterLink to="/manage/artifacts">展品库</RouterLink>
             <RouterLink to="/manage/exhibitions">展览管理</RouterLink>
             <RouterLink :to="tourPath">导览编辑</RouterLink>
+            <RouterLink to="/manage/backup">数据备份</RouterLink>
           </nav>
         </header>
         <main>
